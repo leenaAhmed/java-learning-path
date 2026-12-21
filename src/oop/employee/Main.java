@@ -9,12 +9,17 @@ public  class Main {
         ArrayList<Employee> employees = new ArrayList<>();
 
         employees.add(new Employee("Lina", 8000));
-        employees.add(new Employee("Aya", 7000));
-        employees.add(new Manager("Muhammad", 12000, 5, 3000));
+        employees.add(new Employee("aya", 7000));
+        employees.add(new Manager("muhammad", 12000, 5, 3000));
+        employees.add(new Intern("sarah", 5000, 6));
 
         for (Employee e : employees) {
-            System.out.println(e.getInfo());
+            System.out.println(e.getInfo() + " Bonus: " + e.calculateBonus());
         }
-        IO.println(emp);
+        // data hena h-get first employee mn el array list
+        Employee emp1 = employees.get(0);
+        System.out.println(emp1.getInfo() + " Bonus: " + emp1.calculateBonus());
+        // data hena h-get second mn first declation since it's a different object
+        System.out.println(emp.getInfo() + " Bonus: " + emp.calculateBonus());
     }
 }

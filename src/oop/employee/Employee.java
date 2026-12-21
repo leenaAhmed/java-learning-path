@@ -62,4 +62,8 @@ public class Employee {
         return "ID: " + id + "  " + name + " Salary: " + salary;
     }
 
+    public double calculateBonus() {
+        return salary * 0.1;
+    }
+
 }
