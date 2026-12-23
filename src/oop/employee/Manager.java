@@ -1,6 +1,7 @@
 package oop.employee;
 
-public class Manager extends Employee {
+// extends Employee (inheritance) + implements RemoteWorker (interface)
+public class Manager extends Employee implements RemoteWorker {
     private int teamSize;
     private double bonus;
 
@@ -9,6 +10,11 @@ public class Manager extends Employee {
         super(name, salary);
         this.teamSize = teamSize;
         this.bonus = bonus;
+    }
+    // implementation lel method elly fel interface RemoteWorker
+    @Override
+    public void joinOnlineMeeting() {
+        System.out.println(get_Name() + "  join the meeting");
     }
 
     public int getTeamSize() { 
@@ -29,4 +35,11 @@ public class Manager extends Employee {
     public double calculateBonus() {
         return  getSalary() * 0.25 + bonus; // 25% bonus for managers
     }
+
+    // implementation lel abstract method getRole() mn Employee
+    @Override
+    public String getRole(){
+        return "Manager";
+    }
+
 }

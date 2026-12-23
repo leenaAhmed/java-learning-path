@@ -22,4 +22,10 @@ public class Intern extends Employee {
     public double calculateBonus() {
         return getSalary() * 0.05; // 5% bonus for interns
     }
+
+  
+    @Override
+    public String getRole(){
+        return "Intern";
+    }
 }
