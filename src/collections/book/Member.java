@@ -15,10 +15,6 @@ public class Member {
         this.memberId = memberId;
     }
 
-    public int getTotalCheckedOutBooks(){
-      return books.size();
-    }
-
     public String getMemberId() {
         return memberId;
     }
@@ -29,5 +25,9 @@ public class Member {
 
     public List<BookItem> getBooks() {
         return books;
+    }
+
+    public int getTotalCheckedOutBooks(){
+        return books.size();
     }
 }

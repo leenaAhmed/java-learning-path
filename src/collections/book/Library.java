@@ -38,7 +38,7 @@ public class Library {
     public void printCategories(){
         System.out.print( "the Categories :" );
         for (String category : categories){
-            System.out.print( category  +"," );
+            System.out.println( category  +"," );
         }
     }
 
@@ -78,6 +78,7 @@ public class Library {
     public void addBookItem(BookItem item){
       if (itemsByBarcode.containsKey(item.getBarcode())){
           System.out.println("item exists : " + item.getBarcode());
+          return;
       }
       itemsByBarcode.put(item.getBarcode(), item);
     }
@@ -85,15 +86,51 @@ public class Library {
     public void addMember(Member member){
        if (membersById.containsKey(member.getMemberId())){
            System.out.println("member exists : " + member.getMemberId());
+           return;
        }
        membersById.put(member.getMemberId(), member);
     }
 
     boolean returnBook(String barcode, String memberId){
+        BookItem item = itemsByBarcode.get(barcode);
+        Member member = membersById.get(memberId);
 
-        return  false;
+        if(item == null || member == null){
+          System.out.print("item or member not found");
+          return false;
+        }
+        if (!(member.getBooks().contains(item))) {
+            System.out.print("this member does not have this item");
+            return false;
+        }
+
+        member.getBooks().remove(item);
+        item.setStatus(BookStatus.AVAILABLE);
+        return  true;
     }
-    boolean checkout(String barcode, String memberId){
-        return false;
+
+    public boolean checkout(String barcode, String memberId) {
+        BookItem item = itemsByBarcode.get(barcode);
+        Member member = membersById.get(memberId);
+
+        //  the item not exist
+        if (item == null || member == null) {
+            System.out.print("item or member not found ;");
+            return false;
+        }
+        if (item.getStatus() != BookStatus.AVAILABLE) {
+            System.out.print("the book is not avalibale;");
+            return false;
+        }
+        if (member.getTotalCheckedOutBooks() >= 5) {
+            // if the memeber has 5 books ?
+            System.out.print("the member reach the max number ; ");
+            return false;
+        }
+
+        item.setStatus(BookStatus.LOANED);
+        member.getBooks().add(item);
+
+        return true;
     }
 }

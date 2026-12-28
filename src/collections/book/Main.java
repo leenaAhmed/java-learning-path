@@ -22,5 +22,11 @@ public class Main {
         library.addMember(new Member("55" , "lina"));
         library.printCategories();
 
+        System.out.println(library.checkout("v1" , "55"));
+        System.out.println(library.checkout("v1" , "66"));
+        System.out.println(library.checkout("v2" , "66"));
+
+        System.out.print(library.returnBook("v2" , "66"));
+
     }
 }

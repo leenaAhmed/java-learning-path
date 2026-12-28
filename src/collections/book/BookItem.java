@@ -1,9 +1,9 @@
 package collections.book;
 
 public class BookItem {
-    private  String barcode ;
+    private  String barcode;
     private  BookStatus status ;
-    private  Book book ;
+    private  Book book;
 
 
     public BookItem(String barcode, Book book ){
@@ -18,5 +18,5 @@ public class BookItem {
 
     public  Book getBook(){return book;}
 
-    public  void setBook(BookStatus status){ this.status = status; }
+    public  void setStatus(BookStatus status){ this.status = status; }
 }
