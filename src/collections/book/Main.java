@@ -21,12 +21,27 @@ public class Main {
 
         library.addMember(new Member("55" , "lina"));
         library.printCategories();
+        library.addMember(new Member("66", "aya"));
+//        System.out.println(library.checkout("v1" , "55"));
+//         System.out.println(library.checkout("v1" , "66"));
+//        System.out.println(library.checkout("v2" , "66"));
+//
+//        System.out.print(library.returnBook("v2" , "66"));
 
-        System.out.println(library.checkout("v1" , "55"));
-        System.out.println(library.checkout("v1" , "66"));
-        System.out.println(library.checkout("v2" , "66"));
+        // 66
+        try {
+            library.checkout("v1", "66");
+            System.out.println("done");
+        } catch (IllegalStateException e) {
+            System.out.println("failed " + e.getMessage());
+        }
 
-        System.out.print(library.returnBook("v2" , "66"));
-
+        // 3) 3odw msh mawgood
+        try {
+            library.checkout("v2", "99");
+            System.out.println("done");
+        } catch (IllegalArgumentException e) {
+            System.out.println("failed: " + e.getMessage());
+        }
     }
 }

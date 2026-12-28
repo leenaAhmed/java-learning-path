@@ -109,28 +109,28 @@ public class Library {
         return  true;
     }
 
-    public boolean checkout(String barcode, String memberId) {
+    public void checkout(String barcode, String memberId) {
         BookItem item = itemsByBarcode.get(barcode);
         Member member = membersById.get(memberId);
 
-        //  the item not exist
-        if (item == null || member == null) {
-            System.out.print("item or member not found ;");
-            return false;
+        if (item == null) {
+            throw new IllegalArgumentException("Item not found: " + barcode);
+        }
+        if (member == null) {
+            throw new IllegalArgumentException("Member not found: " + memberId);
         }
         if (item.getStatus() != BookStatus.AVAILABLE) {
-            System.out.print("the book is not avalibale;");
-            return false;
+           //System.out.print("the book item is not available;");
+            throw new IllegalStateException("the book item " + barcode + " is not available");
         }
         if (member.getTotalCheckedOutBooks() >= 5) {
             // if the memeber has 5 books ?
-            System.out.print("the member reach the max number ; ");
-            return false;
+  //  System.out.print("the member reach the max number ; ");
+   //            return false;
+            throw new IllegalStateException("the member reach to the max number");
         }
 
         item.setStatus(BookStatus.LOANED);
         member.getBooks().add(item);
-
-        return true;
     }
 }
