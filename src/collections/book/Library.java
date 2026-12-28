@@ -3,11 +3,12 @@ package collections.book;
 import java.util.*;
 
 public class Library {
-    List<Book> books = new ArrayList<>();
-    Set<String> categories = new HashSet<>();
-    Map<String, Book> booksByIsbn = new HashMap<>();
+    private List<Book> books = new ArrayList<>();
+    private Set<String> categories = new HashSet<>();
+    private Map<String, Book> booksByIsbn = new HashMap<>();
 
-
+    private Map<String, BookItem> itemsByBarcode = new HashMap<>();
+    private Map<String, Member> membersById =  new HashMap<>();
 
     public void addBook(Book b) {
         if (booksByIsbn.containsKey(b.getIsbn())) {   // mawgood 2abl keda?
@@ -35,8 +36,9 @@ public class Library {
     }
 
     public void printCategories(){
+        System.out.print( "the Categories :" );
         for (String category : categories){
-            System.out.println(category);
+            System.out.print( category  +"," );
         }
     }
 
@@ -71,5 +73,27 @@ public class Library {
             categories.remove(cat);
         }
         System.out.println("book removed");
+    }
+
+    public void addBookItem(BookItem item){
+      if (itemsByBarcode.containsKey(item.getBarcode())){
+          System.out.println("item exists : " + item.getBarcode());
+      }
+      itemsByBarcode.put(item.getBarcode(), item);
+    }
+
+    public void addMember(Member member){
+       if (membersById.containsKey(member.getMemberId())){
+           System.out.println("member exists : " + member.getMemberId());
+       }
+       membersById.put(member.getMemberId(), member);
+    }
+
+    boolean returnBook(String barcode, String memberId){
+
+        return  false;
+    }
+    boolean checkout(String barcode, String memberId){
+        return false;
     }
 }

@@ -29,7 +29,7 @@ public class Book {
 
     @Override
     public String toString(){
-        return  title + author + category;
+        return  title + " by " + author + " " + category;
     }
 
 
@@ -38,7 +38,7 @@ public class Book {
         if( this == obj) return true ;
         if (!(obj instanceof Book)) return false; //
         Book other = (Book) obj; // casting
-        return this.isbn == other.isbn;
+        return Objects.equals(this.isbn, other.isbn);
     }
     //
     @Override

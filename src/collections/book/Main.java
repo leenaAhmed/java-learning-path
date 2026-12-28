@@ -1,13 +1,26 @@
 package collections.book;
-import java.util.Objects;
+
 public class Main {
     public static void main(String[] args) {
         Library library = new Library();
 
         library.addBook(new Book("12345", "elda2a w al doa2", "ibn el queem", "religion"));
-        library.addBook(new Book("67890", "the four questions", "hoda el nemr", "self development"));
+        library.addBook(new Book("67890", "the four questions","hoda el nemr","self development"));
+        library.addBook(new Book("85223", "elda2a w al doa2", "ibn el queem", "religion"));
+        library.addBook(new Book("74123", "elda2a w al doa2", "ibn el queem", "religion"));
+        library.addBook(new Book("12345", "elda2a w al doa2", "ibn el queem", "religion"));
 
-        System.out.println("categories ");
+
+        System.out.println("book is :"+ library.findByIsbn("12345"));
+
+        Book book1 = new Book("57496", "little princes" , "meshfakra" , "drama");
+        library.addBook(book1);
+        library.addBookItem(new BookItem("v1" , book1));
+        library.addBookItem(new BookItem("v2" , book1));
+        library.addBookItem(new BookItem("v1" , book1));
+
+        library.addMember(new Member("55" , "lina"));
         library.printCategories();
+
     }
 }
